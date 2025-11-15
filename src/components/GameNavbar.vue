@@ -1,0 +1,67 @@
+<script setup>
+defineProps({
+  game: Object,
+  stake: Number,
+  audio: Boolean,
+});
+</script>
+
+<template>
+  <div class="flex justify-between items-center gap-1">
+    <div
+      class="bg-[#ededed] rounded-lg border-2 border-gray-300 flex-1 py-1 flex flex-col justify-center items-center text-sm font-bold text-[#333]"
+    >
+      <span class="font-bold">Derash</span>
+      <span>
+        {{
+          (game?.players || []).reduce(
+            (total, p) =>
+              p.is_active && Array.isArray(p.cartela_number)
+                ? total + p.cartela_number.length
+                : total,
+            0
+          ) *
+            game?.value *
+            0.8 || 0
+        }}
+      </span>
+    </div>
+    <div
+      class="bg-[#ededed] rounded-lg border-2 border-gray-300 flex-1 py-1 flex flex-col justify-center items-center text-sm text-[#333]"
+    >
+      <span class="font-bold">Players</span>
+      <span>
+        {{
+          (game?.players || []).reduce(
+            (total, p) =>
+              p.is_active ? total + p.cartela_number.length : total,
+            0
+          )
+        }}</span
+      >
+    </div>
+    <div
+      class="bg-[#ededed] rounded-lg border-2 border-gray-300 flex-1 py-1 flex flex-col justify-center items-center text-sm text-[#333]"
+    >
+      <span class="font-bold">Bet</span>
+      <span>{{ stake }}</span>
+    </div>
+    <div
+      class="bg-[#ededed] rounded-lg border-2 border-gray-300 flex-1 py-1 flex flex-col justify-center items-center text-sm text-[#333]"
+    >
+      <span class="font-bold">Call</span>
+      <span>
+        {{ game?.counter }}
+      </span>
+    </div>
+    <div
+      @click="$emit('changeAudioState')"
+      class="bg-[#ededed] rounded-lg border-2 border-gray-300 flex-1 py-1 flex flex-col justify-center items-center text-sm text-[#333]"
+    >
+      <span class="font-bold">Sound</span>
+      <span>
+        {{ audio ? "On" : "Off" }}
+      </span>
+    </div>
+  </div>
+</template>
