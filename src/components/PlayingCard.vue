@@ -96,9 +96,9 @@ const status = computed(() => {
         class="flex items-center justify-center w-7 h-7 text-sm font-semibold text-gray-800 border-2 border-white rounded-lg backdrop-blur-md transition-all duration-300"
         @click="handleNumberSelect(c[key], c.id)"
         :class="`${
-          game?.current_number === c[key]
-            ? ' animate-bounce text-white'
-            : userSelectedNumbers[c.id].includes(c[key])
+          // game?.current_number === c[key]
+          //   ? ' animate-bounce text-white'
+          userSelectedNumbers[c.id].includes(c[key])
             ? 'bg-amber-500 text-white'
             : 'bg-gray-200'
         }`"
@@ -112,9 +112,9 @@ const status = computed(() => {
         @click="handleNumberSelect(c[key], c.id)"
         class="flex items-center justify-center w-7 h-7 text-sm font-semibold text-gray-800 border-2 border-white rounded-lg backdrop-blur-md transition-all duration-300"
         :class="`${
-          game?.current_number === c[key]
-            ? ' animate-bounce text-white'
-            : userSelectedNumbers[c.id].includes(c[key])
+          // game?.current_number === c[key]
+          //   ? ' animate-bounce text-white'
+          userSelectedNumbers[c.id].includes(c[key])
             ? 'bg-amber-500 text-white'
             : 'bg-gray-200'
         }`"
@@ -128,9 +128,9 @@ const status = computed(() => {
         @click="handleNumberSelect(c[key], c.id)"
         class="flex items-center justify-center w-7 h-7 text-sm font-semibold text-gray-800 border-2 border-white rounded-lg backdrop-blur-md transition-all duration-300"
         :class="`${
-          game?.current_number === c[key]
-            ? ' animate-bounce text-white'
-            : userSelectedNumbers[c.id].includes(c[key])
+          // game?.current_number === c[key]
+          //   ? ' animate-bounce text-white'
+          userSelectedNumbers[c.id].includes(c[key])
             ? 'bg-amber-500 text-white'
             : 'bg-gray-200'
         }`"
@@ -145,9 +145,9 @@ const status = computed(() => {
         @click="handleNumberSelect(c[key], c.id)"
         class="flex items-center justify-center w-7 h-7 text-sm font-semibold text-gray-800 border-2 border-white rounded-lg backdrop-blur-md transition-all duration-300"
         :class="`${
-          game?.current_number === c[key]
-            ? ' animate-bounce text-white'
-            : userSelectedNumbers[c.id].includes(c[key])
+          // game?.current_number === c[key]
+          //   ? ' animate-bounce text-white'
+          userSelectedNumbers[c.id].includes(c[key])
             ? 'bg-amber-500 text-white'
             : 'bg-gray-200'
         }`"
@@ -163,9 +163,9 @@ const status = computed(() => {
         :class="`${
           userSelectedNumbers[c.id].includes(c[key])
             ? 'bg-amber-500 text-white'
-            : game?.current_number === c[key]
-            ? '    animate-bounce text-white'
-            : 'bg-gray-200'
+            : // : game?.current_number === c[key]
+              // ? '    animate-bounce text-white'
+              'bg-gray-200'
         }`"
       >
         {{ c[key] }}
